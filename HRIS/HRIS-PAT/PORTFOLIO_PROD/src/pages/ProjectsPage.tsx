@@ -2,56 +2,86 @@ import { FolderGit2, ExternalLink } from 'lucide-react';
 
 const projectList = [
     {
-        title: 'HRIS Management Suite',
-        description: 'Enterprise HR system with ASP.NET Core 10 WebAPI, JWT auth, and PostgreSQL.',
+        title: 'HRIS — Human Resource Information System',
+        description:
+            'Backend Developer at Finteq Solutions Inc. Built OOP REST API endpoints in C# & ASP.NET Core with PostgreSQL for employee records, daily reports, and multi-tier approval workflows.',
         tags: ['C#', 'ASP.NET Core', 'PostgreSQL', 'React'],
     },
     {
-        title: 'Portfolio V2 (Production)',
-        description: 'Modern developer portfolio with Bento Grid architecture and React 19.',
-        tags: ['React 19', 'TypeScript', 'Tailwind CSS'],
+        title: 'Automated Footwear Identification & Classification System (AFICS)',
+        description:
+            'Undergraduate Thesis at RTU – Pasig. CNN image recognition system paired with an Arduino camera prototype, visual display, and Text-to-Speech output validated against ISO 25010.',
+        tags: ['Python', 'CNN', 'Arduino', 'C / C++'],
     },
     {
-        title: 'Embedded System Monitor',
-        description: 'Hardware telemetry tracker built with C++ and microcontrollers.',
-        tags: ['C++', 'IoT', 'Hardware'],
+        title: 'Dynamics 365 Business Central ERP Customization',
+        description:
+            'Built custom business reports and extensions for Microsoft Dynamics 365 Business Central using AL language and RDLC Report Builder during developer internship.',
+        tags: ['AL Language', 'Dynamics 365', 'RDLC Report Builder'],
+    },
+    {
+        title: 'Production Developer Portfolio',
+        description:
+            'Personal portfolio built with React 19, TypeScript, Vite, and Tailwind CSS v4 featuring semantic design tokens and repeatable scroll-reveal animations.',
+        tags: ['React 19', 'TypeScript', 'Tailwind CSS v4'],
     },
 ];
 
 export function ProjectsPage() {
     return (
-        <div className="w-full max-w-6xl mx-auto px-6 py-16">
-            {/*Page Header*/}
+        <div className="w-full max-w-5xl mx-auto px-6 py-16">
+            {/* Page Header */}
             <div className="mb-12">
-                <span className="text-xs font-semibold text-[#FFD1E8] uppercase tracking-wider">
+                <span className="text-xs font-semibold text-brand-accent uppercase tracking-wider">
                     Portfolio Archive
                 </span>
-                <h1 className="text-4xl font-extrabold text-[#F2D7FF] mt-1">All Projects &amp; Systems</h1>
-                <p className="text-[#F2D7FF]/70 mt-2 text-sm max-w-xl">
-                    A collection of full-stack web applications, APIs, and computer engineering experiments.
+                <h1 className="text-4xl font-extrabold text-brand-text mt-1">All Projects &amp; Systems</h1>
+                <p className="text-brand-text/75 mt-2 text-sm max-w-xl">
+                    A collection of enterprise backend modules, ERP customizations, AI/hardware thesis work, and web systems.
                 </p>
             </div>
-            {/* Projects Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            {/* Projects List with Appearing Focus/Hover Panels */}
+            <div className="group/list grid grid-cols-1 md:grid-cols-2 gap-4">
                 {projectList.map((project) => (
                     <div
                         key={project.title}
-                        className="rounded-xl bg-[#5B2A86]/25 border border-[#5B2A86]/50 hover:border-[#9B6DCC]/60 p-6 flex flex-col justify-between transition-all hover:-translate-y-1"
+                        tabIndex={0}
+                        className="group relative rounded-2xl p-7 flex flex-col justify-between
+                                   bg-transparent transition-all duration-300 ease-out outline-none
+                                   md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100
+                                   hover:scale-[1.015] hover:bg-brand-surface/25 hover:backdrop-blur-sm
+                                   hover:shadow-2xl hover:shadow-brand-bg/60
+                                   focus-visible:scale-[1.015] focus-visible:bg-brand-surface/25 focus-visible:backdrop-blur-sm
+                                   focus-visible:shadow-2xl focus-visible:shadow-brand-bg/60"
                     >
                         <div>
                             <div className="flex items-center justify-between mb-4">
-                                <FolderGit2 className="w-6 h-6 text-[#FFD1E8]" />
-                                <a href="https://github.com" target="_blank" rel="noreferrer">
-                                    <ExternalLink className="w-4 h-4 text-[#9B6DCC] hover:text-[#FFD1E8] transition-colors cursor-pointer" />
+                                <FolderGit2 className="w-6 h-6 text-brand-accent" />
+                                <a
+                                    href="https://github.com/patrickarlan"
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    aria-label={`Open ${project.title} on GitHub`}
+                                >
+                                    <ExternalLink className="w-4 h-4 text-brand-muted group-hover:text-brand-accent group-focus-visible:text-brand-accent transition-colors cursor-pointer" />
                                 </a>
                             </div>
-                            <h3 className="text-lg font-bold text-[#F2D7FF] mb-2">{project.title}</h3>
-                            <p className="text-xs text-[#F2D7FF]/70 leading-relaxed mb-6">{project.description}</p>
+                            <h3 className="text-lg font-bold text-brand-text group-hover:text-brand-accent group-focus-visible:text-brand-accent transition-colors duration-300 mb-2">
+                                {project.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-brand-text/80 leading-relaxed mb-6">
+                                {project.description}
+                            </p>
                         </div>
 
-                        <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#5B2A86]/40">
+                        <div className="flex flex-wrap gap-2">
                             {project.tags.map((tag) => (
-                                <span key={tag} className="px-2 py-0.5 rounded text-[11px] font-medium bg-[#2D0B59]/60 border border-[#5B2A86]/50 text-[#F2D7FF]">
+                                <span
+                                    key={tag}
+                                    className="px-3 py-1 rounded-full text-[11px] font-medium bg-brand-surface/35 text-brand-accent/90
+                                               group-hover:bg-brand-surface/50 transition-colors"
+                                >
                                     {tag}
                                 </span>
                             ))}
@@ -60,5 +90,5 @@ export function ProjectsPage() {
                 ))}
             </div>
         </div>
-    )
+    );
 }

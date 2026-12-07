@@ -1,24 +1,23 @@
 import { Code2, Download, MessageSquare } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { SocialLinks } from './SocialLinks';
+import { ThemeToggle } from './ThemeToggle';
+import { smoothScrollToId } from '../utils/smoothScroll';
 
 export function Navbar() {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Scrolls to a section by ID. If not on the home page, navigates there first.
+    // Scrolls smoothly to a section by ID. If not on the home page, navigates there first.
     const scrollToSection = (sectionId: string) => {
         if (location.pathname === '/') {
-            // Already on home — just scroll
-            const el = document.getElementById(sectionId);
-            el?.scrollIntoView({ behavior: 'smooth' });
+            smoothScrollToId(sectionId);
         } else {
-            // On another page — go home first, then scroll after React renders
             navigate('/');
+            window.scrollTo({ top: 0, behavior: 'instant' });
             setTimeout(() => {
-                const el = document.getElementById(sectionId);
-                el?.scrollIntoView({ behavior: 'smooth' });
-            }, 150);
+                smoothScrollToId(sectionId);
+            }, 120);
         }
     };
 
@@ -26,8 +25,16 @@ export function Navbar() {
         <header className="sticky top-0 z-50 w-full border-b border-brand-surface/40 bg-brand-bg/75 backdrop-blur-md">
             <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
 
-                {/* Logo — always navigates to home root */}
-                <Link to="/" className="flex items-center gap-2.5 group">
+                {/* Logo — always navigates to home root and glides to top */}
+                <Link
+                    to="/"
+                    onClick={() => {
+                        if (location.pathname === '/') {
+                            smoothScrollToId('home');
+                        }
+                    }}
+                    className="flex items-center gap-2.5 group"
+                >
                     <div className="p-2 rounded-lg bg-brand-surface/40 border border-brand-muted/30 text-brand-accent group-hover:bg-brand-surface/60 transition-colors">
                         <Code2 className="w-5 h-5" />
                     </div>
@@ -64,9 +71,11 @@ export function Navbar() {
                     </button>
                 </nav>
 
-                {/* Header Actions: Socials + Resume + Chat */}
+                {/* Header Actions: Socials + Theme + Resume + Chat */}
                 <div className="flex items-center gap-3">
                     <SocialLinks className="hidden lg:flex" />
+
+                    <ThemeToggle />
 
                     <a
                         href="/Patrick_Arlan_Resume.pdf"

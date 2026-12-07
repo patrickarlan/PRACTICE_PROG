@@ -6,7 +6,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col justify-between selection:bg-[#9B6DCC]/30 selection:text-[#FFD1E8]">
+    <div className="min-h-screen flex flex-col justify-between selection:bg-brand-muted/30 selection:text-brand-accent">
       <Navbar />
       {/* Main Content Area */}
       <main className="flex-1">
