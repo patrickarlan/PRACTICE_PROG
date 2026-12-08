@@ -17,23 +17,15 @@ export function SkillsSection() {
         </div>
       </ScrollReveal>
 
-      {/* Logo Marquee */}
-      <ScrollReveal delayMs={60}>
+      {/* Stacked Stack Carousel, Experience & Education Panels */}
+      <div className="group/list flex flex-col gap-4 mt-8">
         <TechCarousel />
-      </ScrollReveal>
 
-      {/* Stacked Experience & Education Panels */}
-      <div className="group/list flex flex-col gap-4 mt-10">
         <ScrollReveal delayMs={80}>
           <div
             tabIndex={0}
-            className="group relative rounded-2xl p-6 sm:p-8
-                       bg-transparent transition-all duration-300 ease-out outline-none
-                       md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100
-                       hover:scale-[1.015] hover:bg-brand-surface/25 hover:backdrop-blur-sm
-                       hover:shadow-2xl hover:shadow-brand-bg/60
-                       focus-visible:scale-[1.015] focus-visible:bg-brand-surface/25 focus-visible:backdrop-blur-sm
-                       focus-visible:shadow-2xl focus-visible:shadow-brand-bg/60"
+            className="group relative rounded-2xl p-6 sm:p-8 panel-interactive
+                       md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100"
           >
             <div className="flex items-center gap-2 mb-5 text-brand-accent">
               <Briefcase className="w-5 h-5" />
@@ -97,13 +89,8 @@ export function SkillsSection() {
         <ScrollReveal delayMs={120}>
           <div
             tabIndex={0}
-            className="group relative rounded-2xl p-6 sm:p-8
-                       bg-transparent transition-all duration-300 ease-out outline-none
-                       md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100
-                       hover:scale-[1.015] hover:bg-brand-surface/25 hover:backdrop-blur-sm
-                       hover:shadow-2xl hover:shadow-brand-bg/60
-                       focus-visible:scale-[1.015] focus-visible:bg-brand-surface/25 focus-visible:backdrop-blur-sm
-                       focus-visible:shadow-2xl focus-visible:shadow-brand-bg/60"
+            className="group relative rounded-2xl p-6 sm:p-8 panel-interactive
+                       md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100"
           >
             <div className="flex items-center gap-2 mb-5 text-brand-accent">
               <GraduationCap className="w-5 h-5" />
@@ -120,7 +107,7 @@ export function SkillsSection() {
                   Bachelor of Science in Computer Engineering
                 </h4>
                 <p className="text-xs sm:text-sm text-brand-text/75 mt-1">
-                  Rizal Technological University – Pasig • Dean&apos;s List (1st Year, 1st Semester)
+                  Rizal Technological University – Pasig
                 </p>
                 <p className="text-xs text-brand-text/60 mt-1">
                   Undergraduate Thesis: Automated Footwear Identification and Classification System (AFICS) using CNN, Arduino, and Text-to-Speech.
@@ -135,7 +122,7 @@ export function SkillsSection() {
                   Science, Technology, Engineering, and Mathematics (STEM)
                 </h4>
                 <p className="text-xs sm:text-sm text-brand-text/75 mt-1">
-                  Antipolo City Senior High School • Student with Honors (12th Grade)
+                  Antipolo City Senior High School
                 </p>
               </div>
             </div>

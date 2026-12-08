@@ -31,23 +31,18 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="w-full max-w-4xl mx-auto px-6 pt-12 pb-16 scroll-mt-20">
+    <section id="contact" className="w-full max-w-4xl mx-auto px-6 py-8 my-auto scroll-mt-20">
       <ScrollReveal>
         <div
           tabIndex={0}
-          className="group relative rounded-3xl p-8 sm:p-14 text-center overflow-hidden
-                     bg-transparent transition-all duration-300 ease-out outline-none
-                     hover:scale-[1.015] hover:bg-brand-surface/25 hover:backdrop-blur-sm
-                     hover:shadow-2xl hover:shadow-brand-bg/60
-                     focus-visible:scale-[1.015] focus-visible:bg-brand-surface/25 focus-visible:backdrop-blur-sm
-                     focus-visible:shadow-2xl focus-visible:shadow-brand-bg/60"
+          className="group relative rounded-3xl p-8 sm:p-14 text-center overflow-hidden panel-interactive"
         >
-          {/* Ambient Glow — completely hidden until panel is hovered or keyboard-focused */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-32 bg-brand-accent/10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 rounded-full blur-3xl pointer-events-none transition-opacity duration-300" />
+          {/* Ambient Glow — completely hidden until panel is hovered or keyboard-focused (and off in plain White theme) */}
+          <div className="[[data-theme=light]_&]:hidden absolute top-0 left-1/2 -translate-x-1/2 w-80 h-32 bg-brand-accent/10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 rounded-full blur-3xl pointer-events-none transition-opacity duration-300" />
 
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-brand-surface/50 text-brand-accent border border-brand-muted/40 mb-6 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-brand-surface/50 text-brand-accent border border-brand-muted/40 [[data-theme=light]_&]:bg-[#E8F0FE] [[data-theme=light]_&]:border-[#D2E3FC] [[data-theme=light]_&]:text-[#1967D2] mb-6 shadow-sm [[data-theme=light]_&]:shadow-none">
+            <span className="w-2 h-2 rounded-full bg-brand-accent [[data-theme=light]_&]:bg-[#34A853] animate-pulse [[data-theme=light]_&]:animate-none" />
             Open to Backend, Full-Stack &amp; Junior Software Engineer Roles
           </div>
 
@@ -65,19 +60,16 @@ export function ContactSection() {
             <button
               type="button"
               onClick={handleCopy}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold
-                         bg-gradient-to-r from-brand-surface to-brand-muted text-brand-text
-                         border border-brand-muted/40 hover:from-brand-muted hover:to-brand-accent hover:text-brand-bg
-                         transition-all shadow-lg shadow-brand-bg/60 cursor-pointer"
+              className="btn-brand-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold transition-all cursor-pointer"
             >
               <Mail className="w-4 h-4" />
               <span>{email}</span>
               {copied ? (
-                <span className="inline-flex items-center gap-1 text-xs text-emerald-300 font-bold ml-2">
+                <span className="inline-flex items-center gap-1 text-xs text-emerald-400 [[data-theme=light]_&]:text-emerald-600 font-bold ml-2">
                   <Check className="w-3.5 h-3.5" /> Copied!
                 </span>
               ) : (
-                <Copy className="w-3.5 h-3.5 text-brand-text/60 ml-2" />
+                <Copy className="w-3.5 h-3.5 opacity-60 ml-2" />
               )}
             </button>
 

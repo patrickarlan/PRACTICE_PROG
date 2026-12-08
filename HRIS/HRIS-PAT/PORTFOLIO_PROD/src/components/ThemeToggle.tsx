@@ -9,9 +9,10 @@ interface ThemeOption {
 
 const PORTFOLIO_THEMES: ThemeOption[] = [
   { id: 'plum', label: 'Plum', swatch: '#FFD1E8' },
-  { id: 'monochrome', label: 'Noir', swatch: '#FAFAFA' },
+  { id: 'monochrome', label: 'Noir', swatch: '#18181B' },
   { id: 'teal', label: 'Teal', swatch: '#5EEAD4' },
   { id: 'amber', label: 'Amber', swatch: '#F59E0B' },
+  { id: 'light', label: 'Google', swatch: '#1A73E8' },
 ];
 
 const STORAGE_KEY = 'portfolio-theme';
@@ -28,7 +29,12 @@ function getInitialTheme(): string {
   return 'plum';
 }
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  compact?: boolean;
+  className?: string;
+}
+
+export function ThemeToggle({ compact = false, className = '' }: ThemeToggleProps) {
   const [themeId, setThemeId] = useState<string>(getInitialTheme);
 
   useEffect(() => {
@@ -54,17 +60,17 @@ export function ThemeToggle() {
       onClick={() => setThemeId(next.id)}
       title={`Theme: ${current.label} (${currentIndex + 1}/${PORTFOLIO_THEMES.length}). Click for ${next.label}`}
       aria-label={`Switch color theme (current: ${current.label}, next: ${next.label})`}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold
+      className={`inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold
                  bg-brand-surface/30 border border-brand-muted/30 text-brand-text
-                 hover:bg-brand-surface/60 hover:text-brand-accent transition-all cursor-pointer"
+                 hover:bg-brand-surface/60 hover:text-brand-accent transition-all cursor-pointer ${className}`}
     >
-      <Palette className="w-3.5 h-3.5 text-brand-accent" />
+      <Palette className="w-4 h-4 text-brand-accent shrink-0" />
       <span
-        className="w-2 h-2 rounded-full border border-white/25"
+        className="w-2.5 h-2.5 rounded-full border border-brand-muted/50 shrink-0"
         style={{ backgroundColor: current.swatch }}
         aria-hidden="true"
       />
-      <span className="hidden sm:inline">{current.label}</span>
+      {!compact && <span>Theme: {current.label}</span>}
     </button>
   );
 }

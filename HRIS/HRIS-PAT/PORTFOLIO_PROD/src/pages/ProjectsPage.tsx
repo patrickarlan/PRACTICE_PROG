@@ -1,4 +1,5 @@
-import { FolderGit2, ExternalLink } from 'lucide-react';
+import { ArrowLeft, FolderGit2, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const projectList = [
     {
@@ -29,8 +30,17 @@ const projectList = [
 
 export function ProjectsPage() {
     return (
-        <div className="w-full max-w-5xl mx-auto px-6 py-16">
-            {/* Page Header */}
+        <div className="h-full w-full overflow-y-auto">
+            <div className="w-full max-w-5xl mx-auto px-6 pt-20 pb-16 md:py-12">
+                <Link
+                    to="/"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent hover:text-brand-text transition-colors mb-6"
+                >
+                    <ArrowLeft className="w-4 h-4" />
+                    Back to Presentation
+                </Link>
+
+                {/* Page Header */}
             <div className="mb-12">
                 <span className="text-xs font-semibold text-brand-accent uppercase tracking-wider">
                     Portfolio Archive
@@ -47,13 +57,8 @@ export function ProjectsPage() {
                     <div
                         key={project.title}
                         tabIndex={0}
-                        className="group relative rounded-2xl p-7 flex flex-col justify-between
-                                   bg-transparent transition-all duration-300 ease-out outline-none
-                                   md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100
-                                   hover:scale-[1.015] hover:bg-brand-surface/25 hover:backdrop-blur-sm
-                                   hover:shadow-2xl hover:shadow-brand-bg/60
-                                   focus-visible:scale-[1.015] focus-visible:bg-brand-surface/25 focus-visible:backdrop-blur-sm
-                                   focus-visible:shadow-2xl focus-visible:shadow-brand-bg/60"
+                        className="group relative rounded-2xl p-7 flex flex-col justify-between panel-interactive
+                                   md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100"
                     >
                         <div>
                             <div className="flex items-center justify-between mb-4">
@@ -88,6 +93,7 @@ export function ProjectsPage() {
                         </div>
                     </div>
                 ))}
+            </div>
             </div>
         </div>
     );

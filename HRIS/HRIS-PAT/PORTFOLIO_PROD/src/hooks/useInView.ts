@@ -2,12 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 
 /**
  * Observes when a referenced container enters or leaves the visible reading zone.
- * Triggers early enough before leaving the top navbar or bottom edge so exit blur/fade is clearly visible.
  */
 export function useInView(
-  threshold = 0.35,
+  threshold = 0.08,
   once = false,
-  rootMargin = '-80px 0px -60px 0px'
+  rootMargin = '-20px 0px -20px 0px'
 ) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);

@@ -5,14 +5,19 @@ interface ScrollRevealProps {
   children: ReactNode;
   delayMs?: number;
   className?: string;
+  threshold?: number;
 }
 
 /**
- * Smoothly blurs, scales, and fades content in/out as it enters and exits the reading zone,
- * working symmetrically whether scrolling down or scrolling back up.
+ * Smoothly blurs, scales, and fades content in/out as it enters and exits the visible slide area.
  */
-export function ScrollReveal({ children, delayMs = 0, className = '' }: ScrollRevealProps) {
-  const { ref, isVisible } = useInView(0.35);
+export function ScrollReveal({
+  children,
+  delayMs = 0,
+  className = '',
+  threshold = 0.08,
+}: ScrollRevealProps) {
+  const { ref, isVisible } = useInView(threshold);
 
   return (
     <div

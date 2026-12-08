@@ -58,13 +58,8 @@ export function ProjectsSection() {
           <ScrollReveal key={project.title} delayMs={index * 75}>
             <div
               tabIndex={0}
-              className="group relative rounded-2xl p-6 sm:p-8 flex flex-col justify-between
-                         bg-transparent transition-all duration-300 ease-out outline-none
-                         md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100
-                         hover:scale-[1.015] hover:bg-brand-surface/25 hover:backdrop-blur-sm
-                         hover:shadow-2xl hover:shadow-brand-bg/60
-                         focus-visible:scale-[1.015] focus-visible:bg-brand-surface/25 focus-visible:backdrop-blur-sm
-                         focus-visible:shadow-2xl focus-visible:shadow-brand-bg/60"
+              className="group relative rounded-2xl p-6 sm:p-8 flex flex-col justify-between panel-interactive
+                         md:group-hover/list:opacity-60 md:hover:!opacity-100 md:focus-visible:!opacity-100"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
