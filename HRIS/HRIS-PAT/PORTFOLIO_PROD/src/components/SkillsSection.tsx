@@ -33,7 +33,7 @@ export function SkillsSection() {
                 Experience
               </h3>
             </div>
-            <div className="border-l-2 border-brand-muted/40 pl-4 space-y-6">
+            <div className="border-l-2 border-transparent group-hover:border-brand-muted/45 group-focus-visible:border-brand-muted/45 transition-colors duration-300 pl-4 space-y-6">
               <div>
                 <span className="text-xs text-brand-accent font-semibold">
                   June 25, 2026 – Present • Full-Time
@@ -98,7 +98,7 @@ export function SkillsSection() {
                 Education
               </h3>
             </div>
-            <div className="border-l-2 border-brand-muted/40 pl-4 space-y-5">
+            <div className="border-l-2 border-transparent group-hover:border-brand-muted/45 group-focus-visible:border-brand-muted/45 transition-colors duration-300 pl-4 space-y-5">
               <div>
                 <span className="text-xs text-brand-accent font-semibold">
                   2022 – 2026 • Pasig City, Philippines

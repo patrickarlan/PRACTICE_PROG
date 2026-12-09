@@ -125,27 +125,56 @@ export function HomePage({ activeSlide, onSelectSlide }: HomePageProps) {
 
   return (
     <div
-      className="relative h-full w-full overflow-hidden"
+      className="slide-deck relative h-full w-full overflow-hidden"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onWheel={handleWheel}
     >
-      {/* Horizontal PlayStation / Presentation Track */}
+      {/* Horizontal PlayStation / Presentation Track with blurred adjacent slide peeking */}
       <div
         className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+        style={{
+          transform: `translateX(calc(var(--slide-offset) - ${activeSlide} * var(--slide-w)))`,
+        }}
       >
         {slides.map((content, index) => {
           const isCurrent = activeSlide === index;
+          const isPrev = index === activeSlide - 1;
+          const isNext = index === activeSlide + 1;
+          const isNeighbor = isPrev || isNext;
+          const slideMeta = PORTFOLIO_SLIDES[index];
+
+          let stateClasses =
+            'overflow-hidden opacity-0 scale-90 pointer-events-none z-0';
+
+          if (isCurrent) {
+            stateClasses =
+              'overflow-y-auto opacity-100 translate-x-0 translate-y-0 scale-100 blur-0 z-20';
+          } else if (isNext) {
+            stateClasses =
+              'overflow-hidden opacity-0 pointer-events-none md:pointer-events-auto md:opacity-55 -translate-x-12 translate-y-28 lg:translate-y-36 scale-[0.86] origin-top-left blur-[4px] md:hover:opacity-80 md:hover:blur-[2px] md:hover:translate-y-24 lg:hover:translate-y-32 cursor-pointer z-10';
+          } else if (isPrev) {
+            stateClasses =
+              'overflow-hidden opacity-0 pointer-events-none md:pointer-events-auto md:opacity-55 translate-x-12 translate-y-28 lg:translate-y-36 scale-[0.86] origin-top-right blur-[4px] md:hover:opacity-80 md:hover:blur-[2px] md:hover:translate-y-24 lg:hover:translate-y-32 cursor-pointer z-10';
+          }
+
           return (
             <section
-              key={PORTFOLIO_SLIDES[index].id}
+              key={slideMeta.id}
               aria-hidden={!isCurrent}
-              className={`w-full shrink-0 h-full overflow-y-auto flex flex-col pt-16 md:pt-8 pb-28 transition-all duration-500 ${
-                isCurrent ? 'opacity-100 scale-100 blur-0' : 'opacity-30 scale-[0.98] blur-[2px]'
-              }`}
+              onClick={isNeighbor ? () => onSelectSlide(index) : undefined}
+              title={isNeighbor ? `Switch to ${slideMeta.label}` : undefined}
+              className={`w-[var(--slide-w)] shrink-0 h-full pt-16 md:pt-8 pb-28 flex flex-col transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${stateClasses}`}
             >
-              {content}
+              <div
+                className={
+                  isCurrent
+                    ? 'flex flex-col flex-1 w-full'
+                    : 'flex flex-col flex-1 w-full pointer-events-none select-none'
+                }
+              >
+                {content}
+              </div>
             </section>
           );
         })}

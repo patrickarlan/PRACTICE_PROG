@@ -148,11 +148,12 @@ export function Hero({ onGetInTouch }: HeroProps) {
 
                                 <p className="clear-left sm:clear-none text-sm sm:text-base text-brand-text/85 leading-relaxed mb-6">
                                     I recently completed my Bachelor of Science in Computer Engineering at Rizal
-                                    Technological University – Pasig. Through my internship and thesis work, I gained
-                                    hands-on exposure to backend development with C#, ASP.NET Core, and PostgreSQL,
-                                    Microsoft Dynamics 365 Business Central customization, and Arduino hardware
-                                    integration—and I&apos;m eager to keep learning and growing as I start my career
-                                    in software and systems engineering.
+                                    Technological University – Pasig, and I currently work as a Technical Support
+                                    Representative at HSN Philippines handling Acer hardware, OS, and connectivity
+                                    troubleshooting for Australian and New Zealand customers. Alongside my internship
+                                    and thesis exposure to C#, ASP.NET Core, PostgreSQL, Microsoft Dynamics 365
+                                    Business Central, and Arduino integration, I&apos;m eager to keep learning and
+                                    growing in software and systems engineering.
                                 </p>
 
                                 <div className="clear-left flex flex-wrap items-center justify-center text-center gap-4 text-xs sm:text-sm text-brand-text/70 pt-3 border-t border-brand-surface/30">

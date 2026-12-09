@@ -15,7 +15,7 @@ export function ScrollReveal({
   children,
   delayMs = 0,
   className = '',
-  threshold = 0.08,
+  threshold = 0.02,
 }: ScrollRevealProps) {
   const { ref, isVisible } = useInView(threshold);
 
