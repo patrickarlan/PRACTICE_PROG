@@ -13,11 +13,11 @@ export default function App() {
   const currentSlide = PORTFOLIO_SLIDES[activeSlide] ?? PORTFOLIO_SLIDES[0];
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden md:p-3 flex selection:bg-brand-muted/30 selection:text-brand-accent">
-      <CursorSpotlight />
-
+    <div className="relative h-screen w-screen overflow-hidden md:p-4 lg:p-5 flex selection:bg-brand-muted/30 selection:text-brand-accent">
       {/* macOS-style Window Frame */}
-      <div className="window-stage relative flex-1 h-full min-w-0 flex flex-col overflow-hidden md:rounded-2xl md:border md:border-brand-muted/30 md:shadow-2xl md:shadow-black/60 [[data-theme=light]_&]:md:border-[#DADCE0] [[data-theme=light]_&]:md:shadow-lg">
+      <div className="window-stage relative flex-1 h-full min-w-0 flex flex-col overflow-hidden md:rounded-2xl md:border md:border-brand-muted/45 md:shadow-[0_24px_70px_-12px_rgba(0,0,0,0.75)] [[data-theme=light]_&]:md:border-[#DADCE0] [[data-theme=light]_&]:md:shadow-lg">
+        <CursorSpotlight />
+
         {/* Top macOS Window Edge Bar (Desktop) */}
         <div className="hidden md:flex h-9 shrink-0 items-center justify-between px-4 border-b border-brand-surface/40 bg-brand-bg/45 backdrop-blur-md [[data-theme=light]_&]:bg-[#F8F9FA] [[data-theme=light]_&]:border-[#DADCE0]">
           {/* Traffic-Light Window Dots */}

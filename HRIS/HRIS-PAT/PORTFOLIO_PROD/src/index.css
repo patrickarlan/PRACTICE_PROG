@@ -7,7 +7,6 @@
     --color-brand-text: #F2D7FF;
     --color-brand-accent: #FFD1E8;
     --color-brand-deep: #1A0533;
-    --color-brand-desk: #D4C2F0;
 }
 
 /* Theme 1: Obsidian Monochrome (White, Grey & Black) */
@@ -18,7 +17,6 @@
     --color-brand-text: #FAFAFA;
     --color-brand-accent: #FFFFFF;
     --color-brand-deep: #000000;
-    --color-brand-desk: #D4D4D8;
 }
 
 /* Theme 2: Midnight Teal (Deep Navy & Electric Teal) */
@@ -29,7 +27,6 @@
     --color-brand-text: #E2E8F0;
     --color-brand-accent: #5EEAD4;
     --color-brand-deep: #060F1E;
-    --color-brand-desk: #CBEAE5;
 }
 
 /* Theme 3: Slate Amber (Deep Slate & Warm Amber Gold) */
@@ -40,7 +37,6 @@
     --color-brand-text: #F8FAFC;
     --color-brand-accent: #F59E0B;
     --color-brand-deep: #070B14;
-    --color-brand-desk: #E5DEC9;
 }
 
 /* Theme 4: Google Clean Light (Pure White, Google Grey & Google Blue) */
@@ -51,11 +47,11 @@
     --color-brand-text: #202124;
     --color-brand-accent: #1A73E8;
     --color-brand-deep: #FFFFFF;
-    --color-brand-desk: #E8EAED;
     --spotlight-alpha: 0%;
 }
 
 :root[data-theme="light"] body {
+    background-color: #E8EAED;
     background-image: none;
 }
 
@@ -120,8 +116,20 @@ html {
 
 @layer base {
     body {
-        background-color: var(--color-brand-desk);
-        background-image: none;
+        background-color: var(--color-brand-deep);
+        background-image:
+            radial-gradient(
+                ellipse 58% 36% at 14% -8%,
+                color-mix(in oklab, var(--color-brand-muted) 42%, transparent) 0%,
+                transparent 72%
+            ),
+            linear-gradient(
+                135deg,
+                color-mix(in oklab, var(--color-brand-deep) 60%, black) 0%,
+                var(--color-brand-deep) 38%,
+                var(--color-brand-surface) 78%,
+                color-mix(in oklab, var(--color-brand-accent) 32%, var(--color-brand-surface)) 100%
+            );
         color: var(--color-brand-text);
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         min-height: 100vh;
